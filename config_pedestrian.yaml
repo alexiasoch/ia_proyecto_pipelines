@@ -1,0 +1,29 @@
+data:
+  raw_path: "data/raw/pedestrian_risk_raw.csv"
+  clean_path: "data/processed/pedestrian_risk_cleaned.csv"
+  train_path: "data/splits/train.csv"
+  val_path: "data/splits/val.csv"
+  test_path: "data/splits/test.csv"
+  target_column: "collision_risk_level"
+
+features:
+  numerical:
+    - "speed_mph"
+    - "distance_m"
+    - "visibility_lux"
+    - "pedestrian_age"
+  categorical:
+    - "weather"
+    - "lighting_condition"
+    - "urban_context"
+
+split:
+  test_size: 0.20
+  val_size: 0.20
+  random_state: 42
+
+model:
+  output_model_path: "models/pedestrian_pipeline.joblib"
+  n_estimators: 100
+  max_depth: 8
+  random_state: 42
