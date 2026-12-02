@@ -1,10 +1,9 @@
 import os
 import pandas as pd
-import yaml
+from common import load_config
 
 def clean_data():
-    with open("config_pedestrian.yaml", "r") as f:
-        config = yaml.safe_load(f)
+    config = load_config()
 
     raw_path = config["data"]["raw_path"]
     clean_path = config["data"]["clean_path"]

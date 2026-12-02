@@ -1,11 +1,7 @@
 import os
 import numpy as np
 import pandas as pd
-import yaml
-
-def load_config():
-    with open("config_pedestrian.yaml", "r") as f:
-        return yaml.safe_load(f)
+from common import load_config
 
 def generate_base_data():
     config = load_config()
@@ -41,9 +37,10 @@ def generate_base_data():
         config["data"]["target_column"]: target
     })
 
-    # Simulación de nulos para probar la robustez del Pipeline
+    # Simulación de nulos para probar la robustez del Pipeline.
+    # Semillas distintas: con la misma, los nulos caerían en las mismas filas.
     df.loc[df.sample(frac=0.03, random_state=42).index, "visibility_lux"] = np.nan
-    df.loc[df.sample(frac=0.02, random_state=42).index, "weather"] = np.nan
+    df.loc[df.sample(frac=0.02, random_state=43).index, "weather"] = np.nan
 
     df.to_csv(output_path, index=False)
     print(f"Dataset generado en: {output_path} ({df.shape[0]} filas, {df.shape[1]} columnas)")

@@ -21,3 +21,10 @@
 - **Numéricas:** Imputación por mediana + Estandarización (`StandardScaler`).
 - **Categóricas:** Imputación por valor más frecuente + Codificación One-Hot (`OneHotEncoder`).
 - **Estimador:** Bosque Aleatorio (`RandomForestClassifier`).
+
+## 5. Limitaciones
+- **Target determinista:** `collision_risk_level` se genera aplicando un umbral (percentil 65) a una fórmula sobre `speed_mph`, `distance_m`, `visibility_lux`, `lighting_condition` y `weather`. Por ello el modelo alcanza exactitudes altas; el ejercicio demuestra el pipeline, no un desempeño real en carretera.
+- **Variables informativas vs. ruido:** `pedestrian_age` y `urban_context` no participan en la fórmula del target.
+- **Costo asimétrico de errores:** en seguridad, un falso negativo (no detectar un riesgo crítico) es más grave que una falsa alarma; por eso se reporta el recall de la clase 1 (~0.84 en validación) y no solo la exactitud.
+- **Nulos simulados:** ~3% en `visibility_lux` y ~2% en `weather`, en filas independientes (semillas distintas).
+- **Particiones:** train/val/test = 900/300/300, estratificadas por la variable objetivo (`random_state=42`).

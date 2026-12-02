@@ -1,16 +1,15 @@
 import os
 import joblib
 import pandas as pd
-import yaml
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from common import load_config
 
 def train_pipeline():
-    with open("config_pedestrian.yaml", "r") as f:
-        config = yaml.safe_load(f)
+    config = load_config()
 
     train_df = pd.read_csv(config["data"]["train_path"])
     target = config["data"]["target_column"]
